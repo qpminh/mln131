@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { usePresentation } from "../context/PresentationContext";
 
 // Tách riêng Sprite nhân vật vào đây hoặc file riêng nếu muốn
 const CharacterSprite = ({ type }: { type: string }) => {
@@ -29,10 +30,22 @@ interface StageSceneProps {
 }
 
 const StageScene: React.FC<StageSceneProps> = ({ characters }) => {
+  const { paused } = (() => {
+    try {
+      return usePresentation();
+    } catch (e) {
+      return { paused: false } as { paused: boolean };
+    }
+  })();
+
   return (
     <motion.div
-      animate={{ scale: [1, 1.03], y: [0, -5, 0] }}
-      transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+      animate={
+        paused ? { scale: 1, y: 0 } : { scale: [1, 1.03], y: [0, -5, 0] }
+      }
+      transition={
+        paused ? undefined : { duration: 15, repeat: Infinity, ease: "linear" }
+      }
       className="relative w-full max-w-5xl h-[50vh] flex justify-around items-end border-b border-[#386641]/10 pb-4"
     >
       {characters.map((char) => (

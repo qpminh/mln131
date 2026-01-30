@@ -38,68 +38,347 @@ export interface WorldNode {
 
 // --- 4. WORLD DATA ---
 export const worldData: Record<string, WorldNode> = {
+  // --- NODE 1: KHỞI ĐẦU (0px) ---
   start: {
     id: "start",
     area: "Chái Bếp Củi",
-    period: "Kỷ nguyên Bao cấp",
-    bgm: "The Climb.mp3", // Tên file nhạc trong public/sounds/
+    period: "Lời Nói Đầu: Gia Đình Văn Hóa",
+    bgm: "The Climb.mp3",
     ambientColor: "linear-gradient(to bottom, #2d1606, #050505)",
-    dialogue: "Khói bếp mù sương quyện mùi rơm rạ. Dưới mái tranh này, lời gia huấn tổ tiên còn nặng hơn cả mâm cơm chiều.",
+    dialogue:
+      "Chào mừng đến với hành trình soi chiếu Gia đình Việt. Hãy cùng tìm về chiếc nôi của phong trào 'Gia đình văn hóa' - một phạm trù lịch sử biến đổi theo sự vận động của kinh tế xã hội.",
     charactersInView: ["thanh"],
     weather: "dust",
     positionX: 0,
+    knowledge: [
+      {
+        text: "LỊCH SỬ: Năm 1962, thôn Ngọc Tỉnh (Hải Phòng) được công nhận là chiếc nôi phong trào. Xuất phát từ 6 gia đình tự giao ước thi đua về kinh tế, giáo dục, y tế và pháp luật.",
+        image:
+          "https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?q=80&w=1000",
+      },
+      {
+        text: "BẢN CHẤT: Gia đình văn hóa là sự phản ánh ý chí xây dựng gia đình tiêu biểu trong thời kỳ miền Bắc tiến lên xã hội chủ nghĩa, không đơn thuần chỉ là một danh hiệu thi đua.",
+        image:
+          "https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1000",
+      },
+    ],
     choices: [
-      { label: "Vượt ngưỡng cửa gỗ", targetX: 1200, isCorrect: false, nextId: "porch" }
-    ]
+      {
+        label: "Bắt đầu hành trình",
+        targetX: 1200, // Khớp với porch.positionX
+        isCorrect: true,
+        nextId: "porch",
+      },
+    ],
   },
+
+  // --- NODE 2: CHƯƠNG 1 (1200px) ---
   porch: {
     id: "porch",
     area: "Hiên Nhà Ngói",
-    period: "Thập niên 60",
+    period: "Chương 1: Góc Nhìn Lý Luận",
     bgm: "lang-que.mp3",
     ambientColor: "linear-gradient(to bottom, #4a1d0d, #1a202c)",
-    dialogue: "Tiếng mõ tre vang xa tận cuối bãi. Hạnh đang vò gạo, còn những định kiến cũ kỹ đang vò nát giấc mơ của cô ấy.",
+    dialogue:
+      "Thành đang đứng giữa ngã ba đường. Liệu anh có nhận ra 'Tồn tại xã hội' (Kinh tế, công nghệ) đang quyết định 'Ý thức xã hội' (Lối sống, tư tưởng) của gia đình mình?",
     charactersInView: ["thanh", "hanh"],
     weather: "mist",
-    knowledge: "Định kiến là một bộ lọc cũ kỹ mà qua đó con người nhìn thế giới. Muốn thấy sự thật, phải dũng cảm tháo bỏ bộ lọc ấy.",
     positionX: 1200,
+    knowledge: [
+      {
+        text: "NGUYÊN LÝ MARX: Đời sống vật chất quyết định đời sống tinh thần. Kinh tế thị trường và đô thị hóa buộc gia đình phải đổi mới nếp sống, không thể chỉ hô hào đạo đức suông.",
+        image:
+          "https://www.nso.gov.vn/wp-content/uploads/2019/12/infographic-dan-so-2019.jpg",
+      },
+      {
+        text: "HÌNH THÁI: Gia đình thuộc Kiến trúc thượng tầng. Khi Cơ sở hạ tầng (kinh tế) công nghiệp hóa, 'Đại gia đình' chuyển dịch sang 'Gia đình hạt nhân' để linh hoạt và thích ứng.",
+        image:
+          "https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1000",
+      },
+    ],
     choices: [
-      { label: "Cầm lấy đôi đũa cả (Sẻ chia)", targetX: 2200, isCorrect: true, nextId: "awakening" },
-      { label: "Ra quán nước đầu làng", targetX: 3000, isCorrect: false, nextId: "neighbors" }
-    ]
+      {
+        label: "Sẻ chia việc nhà",
+        targetX: 2500,
+        isCorrect: true,
+        nextId: "neighbors",
+      },
+      {
+        label: "Giữ nếp cũ",
+        targetX: 0,
+        isCorrect: false,
+        nextId: "start",
+      },
+    ],
   },
+
+  // --- NODE 3: CHƯƠNG 2 (2500px) ---
   neighbors: {
     id: "neighbors",
     area: "Gốc Đa Cổ Thụ",
-    period: "Dư luận làng xã",
+    period: "Chương 2: Bức Tranh Thực Tại",
     bgm: "lang-que.mp3",
     ambientColor: "linear-gradient(to bottom, #1a2e21, #0a0a0a)",
-    dialogue: "Ánh mắt của xóm giềng như những bản án vô hình. 'Nhập gia tùy tục', liệu anh có dám khác biệt?",
+    dialogue:
+      "Xã hội hiện đại mang đến tiện nghi nhưng cũng tạo ra những mâu thuẫn biện chứng gay gắt. Chúng ta đang tiến bộ hay đang tha hóa?",
     charactersInView: ["thanh", "neighbor1"],
     weather: "clear",
-    positionX: 3000,
+    positionX: 2500,
+    knowledge: [
+      {
+        text: "MÂU THUẪN MỤC TIÊU: Chúng ta vất vả kiếm tiền để 'xây tổ ấm', nhưng lại quá bận rộn đến mức để 'ngọn lửa' trong đó nguội lạnh vì thiếu sự hiện diện của chính mình.",
+        image:
+          "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1000",
+      },
+      {
+        text: "THA HÓA: Hiện tượng 'Bảo mẫu công nghệ' làm lỏng lẻo liên kết huyết thống. 'Ly hôn xanh' nảy sinh do không đủ kiên nhẫn tích lũy Lượng (tình cảm) để duy trì Chất (hạnh phúc).",
+        image:
+          "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1000",
+      },
+      {
+        text: "XUNG ĐỘT THẾ HỆ: Mâu thuẫn giữa Cái cũ (bảo thủ) và Cái mới (cấp tiến). Cha mẹ muốn con 'tự chủ' nhưng lại vô thức áp đặt con theo lối mòn 'ổn định' của quá khứ.",
+        image:
+          "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1000",
+      },
+    ],
     choices: [
-      { label: "Đối mặt với sự phán xét", targetX: 1200, isCorrect: true, nextId: "porch" },
-      { label: "Trôi theo dòng đời cũ", targetX: 0, isCorrect: false, nextId: "start" }
-    ]
+      {
+        label: "Tìm kiếm giải pháp (Đến Chương 3)",
+        targetX: 4000, // Khớp với awakening.positionX
+        isCorrect: true,
+        nextId: "awakening",
+      },
+    ],
   },
+
+  // --- NODE 4: CHƯƠNG 3 (4000px) ---
   awakening: {
     id: "awakening",
     area: "Giếng Tâm Thức",
-    period: "Không gian tư tưởng",
+    period: "Chương 3: Giải Pháp & Kiến Nghị",
     bgm: "thanh-tinh.mp3",
     ambientColor: "rgba(185, 28, 28, 0.4)",
-    dialogue: "Sự thay đổi không bắt đầu từ xã hội, nó bắt đầu từ căn bếp của chính anh.",
-    knowledge: "Phủ định của phủ định: Không phải là xóa bỏ quá khứ, mà là gạn đục khơi trong, giữ lấy cái tình và bỏ đi cái xiềng xích.",
+    dialogue:
+      "Vận dụng quy luật Phủ định của Phủ định: Không bài trừ công nghệ để quay về thời xưa, mà phát triển mới cao hơn để công nghệ phục vụ hạnh phúc thực chất.",
+    positionX: 4000,
     charactersInView: ["thanh"],
-    weather: "clear",
-    positionX: 2200,
+    knowledge: [
+      {
+        text: "VI MÔ: Kiến tạo 'Nghi thức gia đình' hiện đại (Family Rituals). Ví dụ: Quy tắc hạn chế điện thoại trong bữa ăn hoặc dùng Group chat để sẻ chia tình cảm mỗi ngày.",
+        image:
+          "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1000",
+      },
+      {
+        text: "VĨ MÔ: Đề xuất chính sách 'Quyền ngắt kết nối' sau giờ làm và quy hoạch không gian cộng đồng hấp dẫn để kéo các thành viên gia đình ra khỏi màn hình ảo.",
+        image:
+          "https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=1000",
+      },
+    ],
     choices: [
-      { label: "Mở ra kỷ nguyên mới", targetX: 5000, isCorrect: true, nextId: "future" }
-    ]
-  }
-};
+      {
+        label: "Vào xem Tiểu phẩm & Thử thách",
+        targetX: 5500, // Khớp với play_intro.positionX
+        isCorrect: true,
+        nextId: "play_intro",
+      },
+    ],
+  },
 
+  // --- NODE 5: TIỂU PHẨM (5500px) ---
+  play_intro: {
+    id: "play_intro",
+    area: "Sân Khấu Kịch",
+    period: "Phụ Lục: Tấm Biển Đỏ",
+    bgm: "lang-que.mp3",
+    ambientColor: "linear-gradient(to bottom, #780000, #1a202c)",
+    dialogue:
+      "Bối cảnh: Gia đình Thành mải mê chạy theo danh hiệu ảo 'Gia đình văn hóa' nhưng bên trong đầy rẫy sự rạn nứt. Cao trào bùng nổ khi đứa con đòi một bữa cơm không smartphone.",
+    charactersInView: ["thanh", "hanh", "worker"],
+    positionX: 5500,
+    knowledge: [
+      {
+        text: "NHÂN VẬT: Thành (Sĩ diện, gia trưởng), Hạnh (Nghiện online), Nam (Gen Z cô đơn). Xung đột nảy sinh giữa cái 'Tôi' cá nhân ích kỷ và cái 'Ta' gia đình gắn kết.",
+        image:
+          "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1000",
+      },
+    ],
+    choices: [
+      {
+        label: "Bắt đầu Thử thách 1",
+        targetX: 7000, // Khớp với round1.positionX
+        isCorrect: true,
+        nextId: "round1",
+      },
+    ],
+  },
+
+  // --- NODE 6: ROUND 1 (7000px) ---
+  round1: {
+    id: "round1",
+    area: "Bàn Ăn Gia Đình",
+    period: "Thử Thách 1: Hiện Diện",
+    bgm: "The Climb.mp3",
+    ambientColor: "linear-gradient(to bottom, #1b4332, #050505)",
+    dialogue:
+      "Tin nhắn Zalo công việc rung lên liên hồi ngay trong bữa cơm. Thành sẽ chọn 'kết nối số' hay trọn vẹn hiện diện cùng vợ con?",
+    charactersInView: ["thanh", "hanh"],
+    positionX: 7000,
+    knowledge: [
+      {
+        text: "TRIẾT LÝ: Sự Tha hóa xảy ra khi con người ưu tiên công cụ (internet) hơn bản thể (con người). Kết nối vạn vật nhưng lại ngắt kết nối với người thân.",
+        image:
+          "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1000",
+      },
+    ],
+    choices: [
+      {
+        label: "Ưu tiên gia đình (Cái mới tích cực)",
+        targetX: 8500, // Khớp với round2.positionX
+        isCorrect: true,
+        nextId: "round2",
+      },
+      {
+        label: "Trả lời tin nhắn (Sự tha hóa)",
+        targetX: 7000,
+        isCorrect: false,
+        nextId: "bad_end_1",
+      },
+    ],
+  },
+
+  // --- NODE 7: ROUND 2 (8500px) ---
+  round2: {
+    id: "round2",
+    area: "Góc Học Tập",
+    period: "Thử Thách 2: Trung Thực",
+    bgm: "lang-que.mp3",
+    ambientColor: "linear-gradient(to bottom, #005f73, #0a1214)",
+    dialogue:
+      "Nam bị điểm thấp môn Toán. Để bảo vệ danh hiệu 'Gia đình văn hóa' trước xóm giềng, Thành định ép con đi xin điểm khống.",
+    charactersInView: ["thanh", "neighbor"],
+    positionX: 8500,
+    knowledge: [
+      {
+        text: "TRIẾT LÝ: Lỗi 'Bệnh hình thức' - coi trọng Hiện tượng (điểm số ảo) hơn Bản chất (năng lực thật). Lượng chưa đủ thì Chất không bao giờ đổi vững bền.",
+        image:
+          "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1000",
+      },
+    ],
+    choices: [
+      {
+        label: "Động viên con cố gắng (Thực chất)",
+        targetX: 10000, // Khớp với round3.positionX
+        isCorrect: true,
+        nextId: "round3",
+      },
+      {
+        label: "Ép con xin điểm (Hình thức)",
+        targetX: 8500,
+        isCorrect: false,
+        nextId: "bad_end_2",
+      },
+    ],
+  },
+
+  // --- NODE 8: ROUND 3 (10000px) ---
+  round3: {
+    id: "round3",
+    area: "Nhà Bếp Bừa Bộn",
+    period: "Thử Thách 3: Sẻ Chia",
+    bgm: "thanh-tinh.mp3",
+    ambientColor: "linear-gradient(to bottom, #9b2226, #000000)",
+    dialogue:
+      "Vợ ốm nằm bẹp, nhà cửa bừa bộn. Thành đi nhậu về thấy vậy liền nổi giận vì cho rằng vợ lười biếng. Anh có chọn thay đổi tư duy?",
+    charactersInView: ["thanh", "hanh"],
+    positionX: 10000,
+    knowledge: [
+      {
+        text: "TRIẾT LÝ: Tư duy gia trưởng là tàn dư của xã hội cũ. Sẻ chia việc nhà chính là biểu hiện của bình đẳng giới và giải phóng phụ nữ theo chủ nghĩa Marx.",
+        image:
+          "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1000",
+      },
+    ],
+    choices: [
+      {
+        label: "Cùng con dọn dẹp ",
+        targetX: 11500, // Khớp với future.positionX
+        isCorrect: true,
+        nextId: "future",
+      },
+      {
+        label: "Quát mắng vợ ",
+        targetX: 10000,
+        isCorrect: false,
+        nextId: "bad_end_3",
+      },
+    ],
+  },
+
+  // --- NODE 9: KẾT THÚC (11500px) ---
+  future: {
+    id: "future",
+    area: "Tổ Ấm Thực Sự",
+    period: "Tương Lai: Hạnh Phúc",
+    bgm: "thanh-tinh.mp3",
+    ambientColor: "linear-gradient(to bottom, #f2e8cf, #386641)",
+    dialogue:
+      "Tắt nguồn điện thoại, Thành cùng vợ nấu bữa cơm thật sự. Gia đình văn hóa không nằm ở tấm biển đỏ, nó nằm ở hơi ấm của sự thấu hiểu và sẻ chia.",
+    charactersInView: ["thanh", "hanh"],
+    positionX: 11500,
+    choices: [
+      {
+        label: "Hoàn thành hành trình",
+        targetX: 0,
+        isCorrect: true,
+        nextId: "start",
+      },
+    ],
+  },
+
+  // --- CÁC KẾT THÚC XẤU ---
+  bad_end_1: {
+    id: "bad_end_1",
+    area: "Hệ Lụy",
+    period: "Cô Đơn Số",
+    bgm: "The Climb.mp3",
+    ambientColor: "#2b0000",
+    dialogue:
+      "Hệ lụy: Gia đình tan rã vì sự thờ ơ được công nghệ hóa. Mỗi người một thế giới, không còn tiếng nói chung.",
+    charactersInView: ["thanh"],
+    positionX: 7000,
+    choices: [
+      { label: "Làm lại", targetX: 0, isCorrect: false, nextId: "start" },
+    ],
+  },
+  bad_end_2: {
+    id: "bad_end_2",
+    area: "Hệ Lụy",
+    period: "Dối Trá",
+    bgm: "The Climb.mp3",
+    ambientColor: "#2b0000",
+    dialogue:
+      "Hệ lụy: Nam trượt dài trong các gian lận vì thói dối trá học được từ cha. Danh hiệu văn hóa giờ chỉ là sự mỉa mai.",
+    charactersInView: ["thanh"],
+    positionX: 8500,
+    choices: [
+      { label: "Làm lại", targetX: 0, isCorrect: false, nextId: "start" },
+    ],
+  },
+  bad_end_3: {
+    id: "bad_end_3",
+    area: "Hệ Lụy",
+    period: "Tan Vỡ",
+    bgm: "The Climb.mp3",
+    ambientColor: "#2b0000",
+    dialogue:
+      "Hệ lụy: Bà Hạnh ly hôn vì không chịu nổi sự gia trưởng. Thành sống cô độc tuổi già do không chịu thay đổi theo tiến trình văn minh.",
+    charactersInView: ["thanh"],
+    positionX: 10000,
+    choices: [
+      { label: "Làm lại", targetX: 0, isCorrect: false, nextId: "start" },
+    ],
+  },
+};
 //-------------
 // export const worldData: Record<string, any> = {
 //   start: {
